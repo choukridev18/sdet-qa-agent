@@ -3,12 +3,25 @@ from playwright.sync_api import sync_playwright
 URL = "http://127.0.0.1:5001"
 
 
+def go(page, url):
+    if url.startswith(URL):
+        return page.goto(url)
+    else:
+        return "invalid URL"
+
+
 def click(page, test_id):
-    page.get_by_test_id(test_id).click()
+    try:
+        page.get_by_test_id(test_id).click()
+    except Exception as e:
+        return str(e)
 
 
 def fill(page, test_id, text):
-    page.get_by_test_id(test_id).fill(text)
+    try:
+        page.get_by_test_id(test_id).fill(text)
+    except Exception as e:
+        return str(e)
 
 
 def read(page):
@@ -41,16 +54,34 @@ def open_shop():
         page = browser.new_page()
         logs = listen_console(page)
         network = listen_network(page)
-        page.goto(URL)
-        click(page, "link-catalog")
-        fill(page, "search-product", "mug")
-        click(page, "search-submit")
+        for step in STEPS:
+            name, *arg = step
+            TOOLS[name](page, *arg)
         print(read(page))
         print(logs)
         print(network)
         print(report_bug("serveur: 404"))
         input("Entrée pour fermer…")
         finish(browser)
+
+
+TOOLS = {
+    "go": go,
+    "click": click,
+    "fill": fill,
+    "read": read,
+    "listen_console": listen_console,
+    "listen_network": listen_network,
+    "report_bug": report_bug,
+    "finish": finish,
+}
+
+STEPS = [
+    ("go", URL),
+    ("click", "link-catalog"),
+    ("fill", "search-product", "mug"),
+    ("click", "search-submit"),
+]
 
 
 open_shop()
