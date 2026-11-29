@@ -76,6 +76,105 @@ TOOLS = {
     "finish": finish,
 }
 
+TOOL_SPECS = [
+    {
+        "name": "click",
+        "description": "Click the element with this test_id.",
+        "input_schema": {
+            "type": "object",
+            "properties": {
+                "test_id": {
+                    "type": "string",
+                    "description": "The data-testid of the element to click.",
+                }
+            },
+            "required": ["test_id"],
+        },
+    },
+    {
+        "name": "fill",
+        "description": "Fill the element with this test_id.",
+        "input_schema": {
+            "type": "object",
+            "properties": {
+                "test_id": {
+                    "type": "string",
+                    "description": "The data-testid of the field to fill.",
+                },
+                "text": {
+                    "type": "string",
+                    "description": "The text to type.",
+                },
+            },
+            "required": ["test_id", "text"],
+        },
+    },
+    {
+        "name": "go",
+        "description": "Open this url if it stays on our shop.",
+        "input_schema": {
+            "type": "object",
+            "properties": {
+                "url": {
+                    "type": "string",
+                    "description": "The address to open.",
+                }
+            },
+            "required": ["url"],
+        },
+    },
+    {
+        "name": "read",
+        "description": "Read the page as compact text.",
+        "input_schema": {
+            "type": "object",
+            "properties": {},
+            "required": [],
+        },
+    },
+    {
+        "name": "report_bug",
+        "description": "Declare a bug with a short text.",
+        "input_schema": {
+            "type": "object",
+            "properties": {
+                "text": {
+                    "type": "string",
+                    "description": "What is wrong.",
+                }
+            },
+            "required": ["text"],
+        },
+    },
+    {
+        "name": "listen_console",
+        "description": "Return console messages from the page.",
+        "input_schema": {
+            "type": "object",
+            "properties": {},
+            "required": [],
+        },
+    },
+    {
+        "name": "listen_network",
+        "description": "Return failed network request urls.",
+        "input_schema": {
+            "type": "object",
+            "properties": {},
+            "required": [],
+        },
+    },
+    {
+        "name": "finish",
+        "description": "Close the browser and stop.",
+        "input_schema": {
+            "type": "object",
+            "properties": {},
+            "required": [],
+        },
+    },
+]
+
 STEPS = [
     ("go", URL),
     ("click", "link-catalog"),
